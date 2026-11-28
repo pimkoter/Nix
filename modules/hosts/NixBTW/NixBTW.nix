@@ -28,7 +28,6 @@
       niri
       noctalia
       ly
-      stylix
       kitty
 
       # System services and security

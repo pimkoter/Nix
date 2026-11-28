@@ -6,27 +6,6 @@
       "nix-command"
       "flakes"
     ];
-
-    _module.args = {
-      colorPalette = {
-        b00 = config.lib.stylix.colors.base00;
-        b01 = config.lib.stylix.colors.base01;
-        b02 = config.lib.stylix.colors.base02;
-        b03 = config.lib.stylix.colors.base03;
-        b04 = config.lib.stylix.colors.base04;
-        b05 = config.lib.stylix.colors.base05;
-        b06 = config.lib.stylix.colors.base06;
-        b07 = config.lib.stylix.colors.base07;
-        b08 = config.lib.stylix.colors.base08;
-        b09 = config.lib.stylix.colors.base09;
-        b0A = config.lib.stylix.colors.base0A;
-        b0B = config.lib.stylix.colors.base0B;
-        b0C = config.lib.stylix.colors.base0C;
-        b0D = config.lib.stylix.colors.base0D;
-        b0E = config.lib.stylix.colors.base0E;
-        b0F = config.lib.stylix.colors.base0F;
-      };
-    };
   };
 
   perSystem =
