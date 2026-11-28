@@ -41,6 +41,7 @@
           pkg:
           builtins.elem (lib.getName pkg) [
             "spotify"
+            "steam"
             "ltspice"
             "android-sdk-platform-tools"
             "steam-unwrapped"

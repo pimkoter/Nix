@@ -52,6 +52,7 @@
       # Applications
       neovim
       spicetify
+      steam
 
       # Users
       root
