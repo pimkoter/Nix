@@ -20,6 +20,8 @@
         extraGroups = [
           "root"
           "wheel"
+          "input"
+          "uinput"
         ];
       };
 
