@@ -24,8 +24,10 @@
           settings = {
             spawn-at-startup = [
               "${lib.getExe self'.packages.noctalia}"
-              "${lib.getExe self'.packages.noctalia} msg wallpaper-random"
               "${lib.getExe self'.packages.spicetify}"
+            ];
+            spawn-sh-at-startup = [
+              "sleep 2; ${lib.getExe self'.packages.noctalia} msg wallpaper-random"
             ];
 
             # KEYBINDS
