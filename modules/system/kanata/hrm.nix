@@ -1,4 +1,4 @@
-{ inputs, moduleWithSystem, ... }:
+{ inputs, ... }:
 let
   kanataConfig = ''
     (defvar
@@ -155,20 +155,17 @@ let
   ];
 in
 {
-  flake.nixosModules.kanata-hrm = moduleWithSystem (
-    { self', ... }:
-    {
-      boot.kernelModules = [ "uinput" ];
-      users.groups.uinput = { };
-      services.kanata = {
-        enable = true;
-        keyboards.desktop = {
-          devices = kanataDevices;
-          config = kanataConfig;
-        };
+  flake.nixosModules.kanata-hrm = {
+    boot.kernelModules = [ "uinput" ];
+    users.groups.uinput = { };
+    services.kanata = {
+      enable = true;
+      keyboards.desktop = {
+        devices = kanataDevices;
+        config = kanataConfig;
       };
-    }
-  );
+    };
+  };
 
   perSystem =
     { pkgs, ... }:
