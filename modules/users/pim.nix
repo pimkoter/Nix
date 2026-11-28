@@ -48,6 +48,7 @@
           tesseract
           unzip
           wl-clipboard-rs
+          zoxide
 
           # Communication
           vesktop
