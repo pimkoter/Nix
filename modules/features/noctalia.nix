@@ -133,7 +133,6 @@
               };
             };
             control_center = {
-              circular_avatar = true;
               hidden_tabs = [ ];
               show_avatar_border = true;
               show_session_button = true;
@@ -707,7 +706,7 @@
               ];
             };
             shell = {
-              colorize_icons = true;
+              circular_avatar = true;
               avatar_path = "";
               button_borders = true;
               card_borders = true;
