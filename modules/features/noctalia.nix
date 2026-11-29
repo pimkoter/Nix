@@ -977,6 +977,7 @@
             };
             theme = {
               source = "custom";
+              custom_palette = "custom";
               mode = "dark";
               shell_mode = "follow";
               sync_color_scheme = true;
@@ -1098,22 +1099,108 @@
             };
           };
           colors = {
-            primary = colorPalette.b0D;
-            on_primary = colorPalette.b00;
-            secondary = colorPalette.b0E;
-            on_secondary = colorPalette.b00;
-            tertiary = colorPalette.b0C;
-            on_tertiary = colorPalette.b00;
-            error = colorPalette.b08;
-            on_error = colorPalette.b00;
-            surface = colorPalette.b00;
-            on_surface = colorPalette.b05;
-            surface_variant = colorPalette.b02;
-            on_surface_variant = colorPalette.b04;
-            background = colorPalette.b01;
-            on_background = colorPalette.b05;
-            outline = colorPalette.b04;
-            shadow = colorPalette.b01;
+            version = 2;
+            base = "Catppuccin Mocha";
+
+            dark = {
+              primary = colorPalette.b0D;
+              on_primary = colorPalette.b00;
+              secondary = colorPalette.b0E;
+              on_secondary = colorPalette.b00;
+              tertiary = colorPalette.b0C;
+              on_tertiary = colorPalette.b00;
+              error = colorPalette.b08;
+              on_error = colorPalette.b00;
+              surface = colorPalette.b00;
+              on_surface = colorPalette.b05;
+              surface_container = colorPalette.b02;
+              on_surface_variant = colorPalette.b04;
+              outline_variant = colorPalette.b03;
+              shadow = colorPalette.b01;
+              hover = colorPalette.b02;
+              on_hover = colorPalette.b05;
+
+              terminal = {
+                background = colorPalette.b00;
+                foreground = colorPalette.b05;
+                cursor = colorPalette.b05;
+                cursor_text = colorPalette.b00;
+                selection_bg = colorPalette.b05;
+                selection_fg = colorPalette.b00;
+
+                normal = {
+                  black = colorPalette.b00;
+                  red = colorPalette.b08;
+                  green = colorPalette.b0B;
+                  yellow = colorPalette.b0A;
+                  blue = colorPalette.b0D;
+                  magenta = colorPalette.b0E;
+                  cyan = colorPalette.b0C;
+                  white = colorPalette.b05;
+                };
+
+                bright = {
+                  black = colorPalette.b04;
+                  red = colorPalette.b08;
+                  green = colorPalette.b0B;
+                  yellow = colorPalette.b0A;
+                  blue = colorPalette.b0D;
+                  magenta = colorPalette.b0E;
+                  cyan = colorPalette.b0C;
+                  white = colorPalette.b06;
+                };
+              };
+            };
+
+            light = {
+              primary = colorPalette.b0D;
+              on_primary = colorPalette.b00;
+              secondary = colorPalette.b0E;
+              on_secondary = colorPalette.b00;
+              tertiary = colorPalette.b0C;
+              on_tertiary = colorPalette.b00;
+              error = colorPalette.b08;
+              on_error = colorPalette.b00;
+              surface = colorPalette.b05;
+              on_surface = colorPalette.b00;
+              surface_container = colorPalette.b06;
+              on_surface_variant = colorPalette.b04;
+              outline_variant = colorPalette.b03;
+              shadow = colorPalette.b03;
+              hover = colorPalette.b06;
+              on_hover = colorPalette.b00;
+
+              terminal = {
+                background = colorPalette.b05;
+                foreground = colorPalette.b00;
+                cursor = colorPalette.b00;
+                cursor_text = colorPalette.b05;
+                selection_bg = colorPalette.b00;
+                selection_fg = colorPalette.b05;
+
+                normal = {
+                  black = colorPalette.b05;
+                  red = colorPalette.b08;
+                  green = colorPalette.b0B;
+                  yellow = colorPalette.b0A;
+                  blue = colorPalette.b0D;
+                  magenta = colorPalette.b0E;
+                  cyan = colorPalette.b0C;
+                  white = colorPalette.b00;
+                };
+
+                bright = {
+                  black = colorPalette.b03;
+                  red = colorPalette.b08;
+                  green = colorPalette.b0B;
+                  yellow = colorPalette.b0A;
+                  blue = colorPalette.b0D;
+                  magenta = colorPalette.b0E;
+                  cyan = colorPalette.b0C;
+                  white = colorPalette.b01;
+                };
+              };
+            };
           };
         };
       };
