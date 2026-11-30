@@ -40,6 +40,10 @@
       url = "github:AlvaroParker/helium-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    zennotes = {
+      url = "github:zennotes/zennotes";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     # Personal config
     neovim = {

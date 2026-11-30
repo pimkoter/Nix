@@ -38,6 +38,7 @@
           poppler-utils
           qbittorrent
           thunderbird
+          inputs'.zennotes.packages.default
 
           # CLI utilities
           bottom
