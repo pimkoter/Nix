@@ -21,6 +21,9 @@
       kanata-hrm
       kanshi
 
+      # Theming
+      stylix
+
       # Networking
       networking
 
