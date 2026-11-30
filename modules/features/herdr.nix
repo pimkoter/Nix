@@ -29,18 +29,22 @@
               focus_pane_left = [
                 "prefix+m"
                 "alt+m"
+                "alt+h"
               ];
               focus_pane_down = [
                 "prefix+n"
                 "alt+n"
+                "alt+j"
               ];
               focus_pane_up = [
                 "prefix+e"
                 "alt+e"
+                "alt+k"
               ];
               focus_pane_right = [
                 "prefix+i"
                 "alt+i"
+                "alt+l"
               ];
               zoom = "prefix+z";
               close_pane = "prefix+x";
