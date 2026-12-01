@@ -372,7 +372,7 @@
               # Unbind passthrough mode
               config.unbind('<Ctrl-v>')
 
-              # Allow PDF rendering 
+              # Allow PDF rendering
               c.content.pdfjs = True
 
               # Hints config

@@ -12,7 +12,6 @@
       pkgs,
       lib,
       self',
-      inputs',
       colorPalette,
       ...
     }:
