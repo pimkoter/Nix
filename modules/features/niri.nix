@@ -67,7 +67,7 @@
 
               "Mod+B" = _: {
                 props.cooldown-ms = 200;
-                content.spawn = [ "${lib.getExe inputs'.helium.packages.default}" ];
+                content.spawn = [ "${lib.getExe self'.packages.qutebrowser}" ];
               };
 
               "Mod+V" = _: {

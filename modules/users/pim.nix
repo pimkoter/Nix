@@ -31,7 +31,6 @@
           # Browsers / Desktop applications
           blender
           evince
-          inputs'.helium.packages.default
           kicad
           libreoffice
           orca-slicer
@@ -80,6 +79,7 @@
           unfreePkgs.android-tools
           self'.packages.git
           self'.packages.freecad
+          self'.packages.qutebrowser
         ];
     }
   );
