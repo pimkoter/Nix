@@ -47,6 +47,7 @@
           jq
           ripgrep
           sops
+          tack
           tesseract
           unzip
           wl-clipboard-rs

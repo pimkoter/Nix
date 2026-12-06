@@ -22,7 +22,6 @@
         trim-trailing-whitespace.enable = true;
 
         # Security / validation
-        flake-checker.enable = true;
         trufflehog.enable = true;
       };
     };

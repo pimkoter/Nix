@@ -41,6 +41,10 @@
     in
     {
       _module.args = {
+        pkgs = import inputs.nixpkgs {
+          inherit system;
+        };
+
         stablePkgs = import inputs.nixpkgsStable {
           inherit system;
         };
