@@ -461,7 +461,7 @@
               c.colors.messages.error.fg = "${colorPalette.b00}"
 
               # Startup page
-              c.url.start_pages = [ "file://${startpage}", "https://brightspace.tudelft.nl", "https://eenetwork.notion.site/EE-Network-1d7e16c224e140fd825b068cf5f87286#3d3002c47e6d80efb518e02d889872b0"]
+              c.url.start_pages = ["file://${startpage}"]
               c.url.default_page = "file://${startpage}"
 
               # Allow search widget to actually search
