@@ -1,9 +1,14 @@
 { inputs, moduleWithSystem, ... }: {
   flake.nixosModules.niri = moduleWithSystem (
-    { self', ... }: {
+    { self', ... }: { config, ... }: {
       programs.niri = {
         enable = true;
-        package = self'.packages.niri;
+        package = self'.packages.niri.wrap {
+          settings.cursor = {
+            xcursor-theme = config.stylix.cursor.name;
+            xcursor-size = config.stylix.cursor.size;
+          };
+        };
       };
     }
   );
@@ -129,8 +134,6 @@
               QT_QPA_PLATFORMTHEME = "kvantum";
               QT_STYLE_OVERRIDE = "kvantum";
               TERMINAL = "kitty";
-              XCURSOR_THEME = "Bibata-Modern-Ice";
-              XCURSOR_SIZE = "24";
             };
 
             # GESTURES
