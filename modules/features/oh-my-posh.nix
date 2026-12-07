@@ -16,7 +16,7 @@
         inherit pkgs;
         package = pkgs.oh-my-posh;
 
-        configFile = pkgs.writeText "config.json" ''
+        configFile = pkgs.writeText "config.json" /* JSON */ ''
           {
             "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
             "version": 3,

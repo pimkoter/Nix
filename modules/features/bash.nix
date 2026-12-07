@@ -25,7 +25,7 @@
           passthru.shellPath = pkgs.bash.shellPath;
           package = pkgs.bashInteractive;
           flags = {
-            "--rcfile" = pkgs.writeText "bashrc" ''
+            "--rcfile" = pkgs.writeText "bashrc" /* BASH */ ''
               # Startup
               if [[ $- == *i* && -z "$DEVENV_CMDLINE" ]]; then
                 ${lib.getExe self'.packages.fastfetch}

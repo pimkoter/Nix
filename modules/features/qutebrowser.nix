@@ -9,7 +9,7 @@
     { colorPalette, pkgs, ... }:
     let
       version = "150.0.0.0";
-      startpage = pkgs.writeText "qutebrowser-startpage.html" ''
+      startpage = pkgs.writeText "qutebrowser-startpage.html" /* HTML */ ''
         <!DOCTYPE html>
         <html lang="en">
         <head>
@@ -335,7 +335,7 @@
           inherit pkgs;
           package = pkgs.qutebrowser;
           flags = {
-            "-C" = pkgs.writeText "config.py" ''
+            "-C" = pkgs.writeText "config.py" /* PYTHON */ ''
               # Darkmode
               c.colors.webpage.darkmode.enabled = True
               c.colors.webpage.darkmode.algorithm = 'lightness-cielab'

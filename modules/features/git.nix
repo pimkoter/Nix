@@ -17,7 +17,7 @@
         git = inputs.wrappers.wrappers.git.wrap {
           inherit pkgs;
           package = pkgs.git;
-          configFile.content = ''
+          configFile.content = /* TOML */ ''
             [color]
             ui = "auto"
 
