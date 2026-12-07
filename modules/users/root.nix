@@ -11,5 +11,7 @@
           hashedPasswordFile = config.sops.secrets."passwords/root".path;
         };
       };
+
+      sops.secrets."passwords/root".neededForUsers = true;
     };
 }
