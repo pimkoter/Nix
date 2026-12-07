@@ -470,6 +470,9 @@
               # Disable 'old browser warnings'
               ua = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/${version} Safari/537.36"
               config.set('content.headers.user_agent', ua, 'https://*.tudelft.nl/*')
+
+              # Disable 'welcome page' on first launch
+              config.set('content.mute', True, 'qute://*')
             '';
           };
         };
