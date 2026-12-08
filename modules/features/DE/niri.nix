@@ -65,11 +65,29 @@
               };
 
               "Mod+T" = _: {
+                props.cooldown-ms = 50;
+                content.spawn = [
+                  "${self'.packages.focus}/bin/focus"
+                  "kitty"
+                  "${lib.getExe self'.packages.kitty}"
+                ];
+              };
+
+              "Mod+Shift+T" = _: {
                 props.cooldown-ms = 200;
                 content.spawn = [ "${lib.getExe self'.packages.kitty}" ];
               };
 
               "Mod+B" = _: {
+                props.cooldown-ms = 50;
+                content.spawn = [
+                  "${self'.packages.focus}/bin/focus"
+                  "qutebrowser"
+                  "${lib.getExe self'.packages.qutebrowser}"
+                ];
+              };
+
+              "Mod+Shift+B" = _: {
                 props.cooldown-ms = 200;
                 content.spawn = [ "${lib.getExe self'.packages.qutebrowser}" ];
               };
