@@ -52,7 +52,6 @@
       git
 
       # Applications
-      neovim
       spicetify
       steam
 
