@@ -76,7 +76,6 @@
           better-adb-sync
           compose2nix
           devenv
-          just
           sdkmanager
           verible
 
@@ -97,6 +96,7 @@
           self'.packages.git
           self'.packages.freecad
           self'.packages.qutebrowser
+          self'.packages.niks
         ];
     }
   );
