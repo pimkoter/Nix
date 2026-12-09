@@ -10,6 +10,7 @@
     {
       self',
       pkgs,
+      lib,
       ...
     }:
     {
@@ -18,7 +19,7 @@
           inherit pkgs;
           package = pkgs.lazygit;
           env = {
-            EDITOR = self'.packages.neovim;
+            EDITOR = lib.getExe self'.packages.neovim;
           };
         };
       };
