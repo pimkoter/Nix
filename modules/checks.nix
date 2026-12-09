@@ -4,7 +4,10 @@
     inputs.git-hooks.flakeModule
   ];
 
-  perSystem = { pkgs, ... }: {
+  perSystem = { config, pkgs, ... }: {
+
+    devShells.default = config.pre-commit.devShell;
+
     formatter = pkgs.nixfmt-tree;
     pre-commit = {
       check.enable = true;
