@@ -54,9 +54,14 @@
                 content.spawn-sh = "${lib.getExe self'.packages.noctalia-repos}";
               };
 
-              "Mod+W" = _: {
+              "Mod+Shift+W" = _: {
                 props.cooldown-ms = 200;
                 content.spawn-sh = "${lib.getExe self'.packages.noctalia} msg panel-toggle wallpaper";
+              };
+
+              "Mod+W" = _: {
+                props.cooldown-ms = 200;
+                content.spawn-sh = "${lib.getExe self'.packages.noctalia} msg wallpaper random";
               };
 
               "Mod+P" = _: {
