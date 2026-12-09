@@ -9,9 +9,11 @@
     }:
     {
       imports = [ inputs.stylix.nixosModules.stylix ];
-      environment.systemPackages = with pkgs; [ config.stylix.cursor.package ];
+      environment.systemPackages = [ config.stylix.cursor.package ];
       stylix = {
         enable = true;
+        enableReleaseChecks = false;
+
         base16Scheme = lib.mkDefault "${pkgs.base16-schemes}/share/themes/catppuccin-mocha.yaml";
 
         opacity.terminal = 0.7;
