@@ -369,6 +369,9 @@
               # Allow clipboard copying
               c.content.javascript.clipboard = "access"
 
+              # Add yu keybind for yanking url
+              c.aliases['yu'] = 'yank url'
+
               # Unbind passthrough mode
               config.unbind('<Ctrl-v>')
 
