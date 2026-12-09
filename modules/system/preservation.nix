@@ -46,6 +46,12 @@
         users = {
           pim = {
             directories = [
+              # SSH
+              {
+                directory = ".ssh";
+                mode = "0700";
+              }
+              # Home root
               "Downloads"
               "Pictures"
               "Backups"
@@ -54,6 +60,8 @@
               "Repos"
               "Games"
               "Virtualmachines"
+
+              # Apps
               ".thunderbird"
               ".steam"
               ".pi"
@@ -67,10 +75,6 @@
               ".local/share/PrismLauncher"
               ".local/share/Steam"
               ".local/share/kicad"
-            ];
-            files = [
-              ".ssh/known_hosts"
-              ".ssh/authorized_keys"
             ];
           };
         };
