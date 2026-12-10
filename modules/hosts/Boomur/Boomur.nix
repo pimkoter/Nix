@@ -15,7 +15,7 @@
       boot
 
       # Hardware
-      { imports = [ ./_hardware-configuration.nix ]; }
+      { imports = [ ./_DUMMY.nix ]; }
       nvidia
 
       # Networking
