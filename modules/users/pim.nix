@@ -41,63 +41,59 @@
         };
       };
 
-      environment.systemPackages =
-        with pkgs;
-        [
-          # Browsers / Desktop applications
-          blender
-          evince
-          kicad
-          libreoffice
-          orca-slicer
-          poppler-utils
-          qbittorrent
-          thunderbird
-          inputs'.zennotes.packages.default
+      environment.systemPackages = with pkgs; [
+        # Desktop applications
+        blender
+        self'.packages.freecad
+        evince
+        kicad
+        libreoffice
+        unfreePkgs.ltspice
+        orca-slicer
+        poppler-utils
+        qbittorrent
+        self'.packages.qutebrowser
+        thunderbird
+        inputs'.zennotes.packages.default
 
-          # CLI utilities
-          bottom
-          fd
-          ffmpeg
-          fzf
-          jq
-          ripgrep
-          sops
-          tack
-          tesseract
-          unzip
-          wl-clipboard-rs
-          zoxide
+        # CLI utilities
+        bottom
+        fd
+        ffmpeg
+        fzf
+        self'.packages.git
+        jq
+        ripgrep
+        self'.packages.niks
+        sops
+        tack
+        tesseract
+        unzip
+        wl-clipboard-rs
+        zoxide
 
-          # Communication
-          vesktop
+        # Communication
+        vesktop
 
-          # Development
-          better-adb-sync
-          compose2nix
-          devenv
-          sdkmanager
-          verible
+        # Development
+        unfreePkgs.android-tools
+        better-adb-sync
+        compose2nix
+        devenv
+        self'.packages.neovim
+        sdkmanager
+        verible
 
-          # Gaming
-          heroic
-          prismlauncher
-          satisfactorymodmanager
+        # Gaming
+        heroic
+        prismlauncher
+        satisfactorymodmanager
 
-          # Networking
-          dig
-          nmap
-          wifi-qr
-        ]
-        ++ [
-          unfreePkgs.ltspice
-          unfreePkgs.steam-run
-          unfreePkgs.android-tools
-          self'.packages.git
-          self'.packages.freecad
-          self'.packages.qutebrowser
-          self'.packages.niks
-        ];
+        # Networking
+        dig
+        nmap
+        wifi-qr
+      ];
     }
   );
 }
