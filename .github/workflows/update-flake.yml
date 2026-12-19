@@ -1,22 +1,29 @@
-name: Update Nix Flake
+name: Update Nix Dependencies
 
 on:
   workflow_dispatch:
+    inputs:
+      build:
+        description: "Build all NixOS configurations after updating dependencies"
+        required: true
+        type: boolean
+        default: true
 
   schedule:
-    - cron: "0 3 * * */3"
+    - cron: "0 3 */3 * *"
 
 permissions:
   contents: write
 
 concurrency:
-  group: nix-flake-update
+  group: nix-dependency-update
   cancel-in-progress: false
 
 jobs:
   update:
     name: Update and verify Nix
     runs-on: ubuntu-latest
+    timeout-minutes: 180
 
     steps:
       - name: Checkout
@@ -29,44 +36,84 @@ jobs:
         with:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Update flake inputs
-        run: nix flake update
-
-      - name: Evaluate NixOS configurations
+      - name: Update Tack dependencies
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
+
+          echo "Updating Tack dependencies..."
+          nix run github:manic-systems/tack -- update
+
+          echo "Tack dependencies updated."
+
+      - name: Materialize Tack patches
+        run: |
+          set -euo pipefail
+          nix run github:manic-systems/tack -- materialize
+
+      - name: Evaluate NixOS configurations
+        if: ${{ github.event_name == 'schedule' || inputs.build }}
+        id: configurations
+        run: |
+          set -euo pipefail
+
           machines=$(nix eval --json \
             .#nixosConfigurations \
             --apply 'builtins.attrNames')
 
-          if [ "$(echo "$machines" | jq 'length')" -eq 0 ]; then
-            echo "No NixOS configurations found!"
+          if ! jq -e 'type == "array" and length > 0' \
+            <<< "$machines" > /dev/null; then
+            echo "::error::No NixOS configurations found!"
             exit 1
           fi
 
+          echo "Found configurations:"
+          jq -r '.[]' <<< "$machines"
+
+          echo "machines=$machines" >> "$GITHUB_OUTPUT"
+
       - name: Build all NixOS machines
+        if: ${{ github.event_name == 'schedule' || inputs.build }}
+        env:
+          MACHINES: ${{ steps.configurations.outputs.machines }}
         run: |
           set -euo pipefail
-          machines=$(nix eval --json \
-            .#nixosConfigurations \
-            --apply 'builtins.attrNames')
 
           while IFS= read -r machine; do
-            echo "Building $machine..."
+            echo "::group::Building $machine"
+
             nix build --no-link --print-build-logs \
               ".#nixosConfigurations.\"${machine}\".config.system.build.toplevel"
-          done < <(echo "$machines" | jq -r '.[]')
+
+            echo "::endgroup::"
+          done < <(jq -r '.[]' <<< "$MACHINES")
 
       - name: Commit and push updates
         run: |
           set -euo pipefail
-          if git diff --quiet -- flake.lock; then
-            echo "No flake updates available."
+
+          echo "Checking for changes..."
+
+          git status --short
+
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "No dependency updates available."
             exit 0
           fi
 
           git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add flake.lock
-          git commit -m "chore(nix): update flake inputs"
+          git config user.email \
+            "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add -u
+          git add .tack/pins.lock.json
+
+          if git diff --cached --quiet; then
+            echo "No tracked changes to commit."
+            exit 0
+          fi
+
+          git commit -m "chore(nix): update Tack dependencies"
+
           git push origin HEAD:master
